@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Saya</title>
+    <style>
+        /* --- 1. CSS (Tampilan & Gaya) --- */
+        :root {
+            --bg-color: #121212;       /* Latar belakang gelap */
+            --card-bg: #1e1e1e;        /* Warna kartu */
+            --text-main: #e0e0e0;      /* Teks utama */
+            --text-muted: #a0a0a0;     /* Teks pudar */
+            --accent: #64ffda;         /* Warna aksen (Hijau Neon) */
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* Header / Nama */
+        header {
+            margin-bottom: 40px;
+            border-left: 4px solid var(--accent);
+            padding-left: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* Bagian Konten (About, Skills, Contact) */
+        section {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px); /* Efek melayang saat di-hover */
+            border: 1px solid var(--accent);
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        /* List Skill */
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .skill-list li {
+            background-color: rgba(100, 255, 218, 0.1);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Tombol Kontak */
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--bg-color);
+            background-color: var(--accent);
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cursor berkedip untuk efek ketik */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: var(--accent);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1><span id="typing-text"></span><span class="cursor">&nbsp;</span></h1>
+            <p class="subtitle">Web Developer & Creative Thinker</p>
+        </header>
+
+        <section>
+            <h2>Tentang Saya</h2>
+            <p>Halo! Saya adalah seseorang yang memiliki ketertarikan besar pada dunia teknologi dan desain minimalis. Saya percaya bahwa kesederhanaan adalah bentuk kecanggihan yang paling utama.</p>
+            <p>Saat ini saya fokus mengembangkan kemampuan dalam pemrograman web dan pemecahan masalah yang kreatif.</p>
+        </section>
+
+        <section>
+            <h2>Keahlian</h2>
+            <ul class="skill-list">
+                <li>HTML & CSS</li>
+                <li>JavaScript</li>
+                <li>Problem Solving</li>
+                <li>UI Design</li>
+                <li>Communication</li>
+                <li>Management</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Hubungi Saya</h2>
+            <p>Tertarik untuk berkolaborasi atau sekadar menyapa? Jangan ragu untuk mengirim pesan.</p>
+            <a href="mailto:ajicahyamustaqim01@contoh.com" class="btn">Kirim Email</a>
+        </section>
+    </div>
+
+    <script>
+        /* --- 2. JavaScript (Logika & Interaksi) --- */
+        
+        // Data teks yang akan diketik otomatis
+        const textToType = "Halo, Saya Aji Cahya Mustaqim."; 
+        const typingElement = document.getElementById('typing-text');
+        let index = 0;
+
+        // Fungsi efek mengetik
+        function typeWriter() {
+            if (index < textToType.length) {
+                typingElement.innerHTML += textToType.charAt(index);
+                index++;
+                setTimeout(typeWriter, 100); // Kecepatan mengetik (ms)
+            }
+        }
+
+        // Jalankan fungsi saat halaman selesai dimuat
+        window.onload = typeWriter;
+
+        // Console log pesan rahasia
+        console.log("Website simpel dibuat oleh Gemini untuk Anda!");
+    </script>
+
+</body>
+</html>
